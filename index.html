@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShedBox – Franquia de Hamburguer Artesanal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#bc1823;
+      --primary-700:#9f121c;
+      --dark:#0f172a;
+      --muted:#64748b;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --border:#e2e8f0;
+      --shadow: 0 12px 30px rgba(2,6,23,.08);
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--dark);
+      background:var(--bg);
+      line-height:1.55;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--max);margin:0 auto;padding:0 18px}
+
+    /* Header */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background:rgba(255,255,255,.85);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+    .topbar__inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand__logo{
+      width:44px;height:44px;border-radius:14px;
+      background:#fff;
+      border:1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(2,6,23,.06);
+      overflow:hidden;
+      display:grid;place-items:center;
+    }
+    .brand__text{display:flex;flex-direction:column;line-height:1.1}
+    .brand__text strong{font-size:.95rem;letter-spacing:.06em}
+    .brand__text span{font-size:.78rem;color:var(--muted)}
+
+    .nav{display:flex;gap:18px;align-items:center}
+    .nav a{
+      font-size:.84rem;
+      color:var(--muted);
+      font-weight:600;
+      letter-spacing:.03em;
+    }
+    .nav a:hover{color:var(--dark)}
+
+    .cta{
+      display:flex;gap:10px;align-items:center;
+    }
+
+    .btn{
+      border-radius:999px;
+      padding:10px 14px;
+      font-weight:700;
+      font-size:.86rem;
+      border:1px solid var(--border);
+      background:#fff;
+      cursor:pointer;
+      transition:.2s ease;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn--primary{
+      background:var(--primary);
+      border-color:transparent;
+      color:#fff;
+      box-shadow: 0 10px 24px rgba(188,24,35,.22);
+    }
+    .btn--primary:hover{background:var(--primary-700)}
+    .btn--ghost{background:transparent}
+
+    /* Hero */
+    .hero{
+      background:
+        radial-gradient(900px 380px at 20% 20%, rgba(188,24,35,.15), transparent 60%),
+        radial-gradient(900px 380px at 80% 30%, rgba(15,23,42,.10), transparent 60%),
+        #fff;
+      border-bottom:1px solid var(--border);
+    }
+    .hero__grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:26px;
+      padding:46px 0;
+      align-items:center;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.75);
+      font-size:.78rem;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .badge i{
+      width:10px;height:10px;border-radius:999px;background:var(--primary);
+      display:inline-block;
+    }
+    .hero h1{
+      font-size:2.65rem;
+      line-height:1.05;
+      margin:14px 0 12px;
+      letter-spacing:-.02em;
+    }
+    .hero h1 span{color:var(--primary)}
+    .hero p{
+      color:var(--muted);
+      font-size:1rem;
+      max-width:560px;
+    }
+    .hero__actions{
+      display:flex; gap:12px; flex-wrap:wrap;
+      margin-top:18px;
+    }
+
+    .mini-stats{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      max-width:640px;
+    }
+    .stat{
+      background:rgba(255,255,255,.75);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:12px;
+    }
+    .stat strong{display:block;font-size:1.1rem}
+    .stat span{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+
+    /* Lead Card */
+    .lead{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .lead h3{font-size:1.05rem;margin-bottom:6px}
+    .lead p{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+    label{font-size:.76rem;color:var(--muted);font-weight:700}
+    input, textarea, select{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:10px 12px;
+      font-size:.92rem;
+      outline:none;
+      background:#fff;
+    }
+    textarea{resize:none}
+    .lead .btn{width:100%;justify-content:center;padding:11px 14px}
+    .lead small{display:block;color:var(--muted);font-size:.76rem;margin-top:10px}
+
+    /* Sections */
+    section{padding:46px 0}
+    .section-title{
+      text-align:center;
+      margin-bottom:22px;
+    }
+    .section-title h2{
+      font-size:1.7rem;
+      letter-spacing:-.02em;
+    }
+    .section-title p{
+      max-width:720px;
+      margin:8px auto 0;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow: 0 10px 22px rgba(2,6,23,.05);
+    }
+    .card h3{font-size:1.05rem}
+    .card p{color:var(--muted);font-size:.92rem;margin-top:6px}
+
+    .icon{
+      width:44px;height:44px;border-radius:14px;
+      display:grid;place-items:center;
+      background:rgba(188,24,35,.10);
+      border:1px solid rgba(188,24,35,.18);
+      margin-bottom:10px;
+    }
+    .icon svg{width:22px;height:22px}
+
+    /* Produtos */
+    .product-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .product{
+      overflow:hidden;
+      padding:0;
+    }
+    .product img{height:180px;object-fit:cover}
+    .product .content{padding:16px}
+    .pill{
+      display:inline-flex; align-items:center;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      font-size:.75rem;
+      color:var(--muted);
+      font-weight:700;
+      background:#fff;
+      margin-bottom:8px;
+    }
+
+    /* FAQ */
+    details{
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:#fff;
+      padding:14px 16px;
+    }
+    details + details{margin-top:10px}
+    summary{
+      cursor:pointer;
+      font-weight:800;
+      color:var(--dark);
+      list-style:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    details p{margin-top:10px;color:var(--muted);font-size:.92rem}
+
+    /* Footer */
+    footer{
+      border-top:1px solid var(--border);
+      background:#fff;
+      padding:26px 0;
+      color:var(--muted);
+      font-size:.86rem;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      gap:14px;
+      align-items:start;
+    }
+    .footer-grid strong{color:var(--dark)}
+    .footer-grid a{color:var(--muted)}
+    .footer-grid a:hover{color:var(--dark)}
+    .fineprint{margin-top:14px;border-top:1px solid var(--border);padding-top:14px;font-size:.8rem}
+
+    /* WhatsApp Float */
+    .wa-float{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:100;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .wa-bubble{
+      background:#ffffff;
+      border:1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius:999px;
+      padding:10px 12px;
+      font-size:.86rem;
+      color:var(--dark);
+      display:none;
+    }
+    .wa-btn{
+      width:56px;height:56px;border-radius:18px;
+      background:#25D366;
+      box-shadow: 0 12px 28px rgba(37,211,102,.28);
+      display:grid;place-items:center;
+      border:none;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+    .wa-btn:hover{transform:translateY(-2px)}
+    .wa-btn svg{width:26px;height:26px;fill:#fff}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero__grid{grid-template-columns:1fr; padding:36px 0}
+      .nav{display:none}
+      .mini-stats{grid-template-columns:1fr; max-width:none}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .product-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+      .wa-bubble{display:block}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#">
+        <div class="brand__logo" title="ShedBox">
+          <!-- Logo (troque pelo logo oficial se quiser) -->
+          <img
+            src="https://audaxmidia.com.br/wp-content/uploads/2022/09/Design-sem-nome-4-min.png"
+            alt="ShedBox"
+            style="width:100%;height:100%;object-fit:cover;"
+          />
+        </div>
+        <div class="brand__text">
+          <strong>SHEDBOX</strong>
+          <span>Franquia de Hamburguer Artesanal</span>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#sobre">Sobre</a>
+        <a href="#modelos">Modelos</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="cta">
+        <a class="btn btn--ghost" href="#produtos">Ver produtos</a>
+        <a class="btn btn--primary" href="#contato">Quero ser franqueado</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero__grid">
+      <div>
+        <div class="badge"><i></i> Modelo validado • Expansão por franquias</div>
+        <h1>Abra sua unidade <span>ShedBox</span> na sua cidade</h1>
+        <p>
+          Uma marca com operação consolidada, cardápio forte e suporte ao franqueado.
+          Página criada para gerar leads com mais qualidade e transmitir padrão de franquia grande.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contato">Receber apresentação</a>
+          <a class="btn" href="#modelos">Conhecer modelos</a>
+        </div>
+
+        <div class="mini-stats">
+          <div class="stat">
+            <strong>+60 itens</strong>
+            <span>cardápio completo</span>
+          </div>
+          <div class="stat">
+            <strong>2 modelos</strong>
+            <span>dark kitchen e presencial</span>
+          </div>
+          <div class="stat">
+            <strong>Suporte</strong>
+            <span>treinamento e operação</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <aside class="lead" id="contato">
+        <h3>Quero ser franqueado</h3>
+        <p>Preencha e nossa equipe entra em contato.</p>
+
+        <form>
+          <div class="field">
+            <label>Nome completo</label>
+            <input type="text" placeholder="Ex.: João da Silva" />
+          </div>
+
+          <div class="field">
+            <label>Telefone / WhatsApp</label>
+            <input type="tel" placeholder="(00) 00000-0000" />
+          </div>
+
+          <div class="field">
+            <label>E-mail</label>
+            <input type="email" placeholder="voce@email.com" />
+          </div>
+
+          <div class="field">
+            <label>Cidade de interesse</label>
+            <textarea rows="2" placeholder="Ex.: Goiânia – GO"></textarea>
+          </div>
+
+          <button class="btn btn--primary" type="button">Enviar interesse</button>
+          <small>Ao enviar, você concorda em receber contato da equipe ShedBox.</small>
+        </form>
+      </aside>
+    </div>
+  </header>
+
+  <!-- Sobre -->
+  <section id="sobre">
+    <div class="container">
+      <div class="section-title">
+        <h2>Uma franquia com padrão, marca e produto</h2>
+        <p>
+          O redesenho do site foca em: clareza, confiança e conversão.
+          Menos poluição, mais intenção e um visual alinhado com negócios de expansão.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l9 4.5-9 4.5L3 6.5 12 2Z"></path>
+              <path d="M21 10.5l-9 4.5-9-4.5"></path>
+              <path d="M21 14.5l-9 4.5-9-4.5"></path>
+            </svg>
+          </div>
+          <h3>Comunicação mais forte</h3>
+          <p>Textos e CTAs reposicionados para vender franquia com clareza e autoridade.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12h18"></path>
+              <path d="M3 6h18"></path>
+              <path d="M3 18h18"></path>
+            </svg>
+          </div>
+          <h3>Estrutura organizada</h3>
+          <p>Seções pensadas para reduzir dúvidas, gerar confiança e aumentar leads.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 7l-8 8-4-4"></path>
+              <path d="M4 17v3h3"></path>
+            </svg>
+          </div>
+          <h3>Mais conversão</h3>
+          <p>Formulário em destaque + WhatsApp flutuante para contato rápido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modelos -->
+  <section id="modelos">
+    <div class="container">
+      <div class="section-title">
+        <h2>Dois modelos de negócio validados</h2>
+        <p>Escolha o formato ideal para sua cidade e seu nível de investimento.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill">Modelo 01</span>
+          <h3>Dark Kitchen</h3>
+          <p>Operação mais enxuta, focada em delivery e retirada. Ideal para validar demanda com estrutura menor.</p>
+          <div style="margin-top:12px; display:grid; gap:8px; color:var(--muted); font-size:.92rem;">
+            <div>✅ Menor estrutura</div>
+            <div>✅ Menor investimento inicial</div>
+            <div>✅ Foco em delivery e retirada</div>
+          </div>
+          <div style="margin-top:14px">
+            <a class="btn btn--primary" href="#contato">Quero informações</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill">Modelo 02</span>
+          <h3>Presencial</h3>
+          <p>Ambiente completo para experiência do cliente, cardápio amplo e potencial de marca na cidade.</p>
+          <div style="margin-top:12px; display:grid; gap:8px; color:var(--muted); font-size:.92rem;">
+            <div>✅ Experiência de marca</div>
+            <div>✅ Operação completa</div>
+            <div>✅ Maior ticket e presença local</div>
+          </div>
+          <div style="margin-top:14px">
+            <a class="btn btn--primary" href="#contato">Quero informações</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section id="produtos">
+    <div class="container">
+      <div class="section-title">
+        <h2>Produtos que vendem</h2>
+        <p>Apresentação visual moderna, com destaque para as categorias mais atrativas do cardápio.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="card product">
+          <img src="https://shedbox.com.br/wp-content/uploads/2023/12/3.png" alt="Hambúrgueres">
+          <div class="content">
+            <span class="pill">Categoria</span>
+            <h3>Hambúrgueres</h3>
+            <p>Artesanais e na brasa, com identidade forte e alto apelo de venda.</p>
+          </div>
+        </article>
+
+        <article class="card product">
+          <img src="https://shedbox.com.br/wp-content/uploads/2023/12/2.png" alt="Milkshakes">
+          <div class="content">
+            <span class="pill">Categoria</span>
+            <h3>Milkshakes</h3>
+            <p>Complemento ideal para elevar ticket e aumentar recorrência.</p>
+          </div>
+        </article>
+
+        <article class="card product">
+          <img src="https://shedbox.com.br/wp-content/uploads/2023/12/4.png" alt="Pratos Executivos">
+          <div class="content">
+            <span class="pill">Categoria</span>
+            <h3>Pratos Executivos</h3>
+            <p>Expande o público e fortalece vendas durante a semana.</p>
+          </div>
+        </article>
+      </div>
+
+      <div style="text-align:center;margin-top:18px">
+        <a class="btn btn--primary" href="#contato">Quero receber o material completo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-title">
+        <h2>Dúvidas frequentes</h2>
+        <p>Separamos respostas rápidas para reduzir objeções e acelerar a decisão.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <details open>
+            <summary>Estou interessado. Qual o próximo passo?</summary>
+            <p>Preencha o formulário ou clique no WhatsApp. A equipe entra em contato para agendar uma conversa e enviar o plano completo.</p>
+          </details>
+          <details>
+            <summary>Preciso ter experiência no ramo?</summary>
+            <p>Não. O modelo prevê treinamento e suporte contínuo, com transferência de know-how e acompanhamento.</p>
+          </details>
+        </div>
+
+        <div class="card">
+          <details>
+            <summary>Qual a diferença entre franquia e começar do zero?</summary>
+            <p>Franquia reduz risco com operação testada, marca consolidada, processos e suporte, acelerando o caminho até o resultado.</p>
+          </details>
+          <details>
+            <summary>Os leads chegam como?</summary>
+            <p>Nesta versão, leads podem chegar via formulário e também via WhatsApp (botão flutuante). Integrações com planilhas/CRM podem ser adicionadas.</p>
+          </details>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:18px">
+        <a class="btn btn--primary" href="#contato">Quero ser franqueado</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>SHEDBOX</strong>
+          <p style="margin-top:8px; max-width:520px;">
+            Franquia de hamburguer artesanal. Página redesenhada com foco em clareza, autoridade e conversão.
+          </p>
+        </div>
+        <div>
+          <strong>Links</strong>
+          <div style="display:grid;gap:6px;margin-top:10px">
+            <a href="#sobre">Sobre</a>
+            <a href="#modelos">Modelos</a>
+            <a href="#produtos">Produtos</a>
+            <a href="#faq">FAQ</a>
+          </div>
+        </div>
+        <div>
+          <strong>Contato</strong>
+          <div style="display:grid;gap:6px;margin-top:10px">
+            <a href="#contato">Formulário</a>
+            <a href="#" id="wa-footer">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fineprint">
+        © 2023 LD Alimentos LTDA / CNPJ: 33.782.456/0001-00 – Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <!-- Troque o número e a mensagem -->
+  <div class="wa-float">
+    <div class="wa-bubble">Falar no WhatsApp</div>
+    <a class="wa-btn"
+       href="https://wa.me/5562999999999?text=Ol%C3%A1!%20Tenho%20interesse%20em%20ser%20franqueado%20ShedBox.%20Pode%20me%20enviar%20a%20apresenta%C3%A7%C3%A3o%3F"
+       target="_blank"
+       aria-label="Falar no WhatsApp">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M19.11 17.31c-.27-.14-1.58-.78-1.82-.87-.24-.09-.42-.14-.6.14-.18.27-.69.87-.85 1.05-.16.18-.31.2-.58.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.58-1.5-1.85-.16-.27-.02-.41.12-.54.12-.12.27-.31.4-.47.13-.16.18-.27.27-.45.09-.18.04-.34-.02-.47-.07-.14-.6-1.45-.82-1.99-.22-.53-.44-.46-.6-.47h-.51c-.18 0-.47.07-.71.34-.24.27-.94.92-.94 2.25s.96 2.61 1.09 2.79c.13.18 1.88 2.88 4.56 4.04.64.28 1.14.44 1.53.56.64.2 1.22.17 1.68.1.51-.08 1.58-.65 1.8-1.27.22-.62.22-1.15.16-1.27-.07-.12-.24-.2-.51-.34zM16 3.2c-7.06 0-12.8 5.56-12.8 12.41 0 2.18.6 4.3 1.74 6.14L3.2 28.8l7.37-2.33c1.85 1 3.95 1.54 6.13 1.54 7.06 0 12.8-5.56 12.8-12.41C29.5 8.76 23.06 3.2 16 3.2zm0 22.08c-2.02 0-3.91-.52-5.56-1.51l-.4-.23-4.37 1.38 1.42-4.1-.26-.4c-1.12-1.73-1.71-3.73-1.71-5.82 0-5.88 4.99-10.66 11.11-10.66S27.11 8.72 27.11 14.6 22.12 25.28 16 25.28z"/>
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    // Link do WhatsApp no rodapé (mesma URL do botão flutuante)
+    const waUrl = "https://wa.me/5562999999999?text=Ol%C3%A1!%20Tenho%20interesse%20em%20ser%20franqueado%20ShedBox.%20Pode%20me%20enviar%20a%20apresenta%C3%A7%C3%A3o%3F";
+    const waFooter = document.getElementById("wa-footer");
+    if (waFooter) waFooter.href = waUrl;
+  </script>
+
+</body>
+</html>
